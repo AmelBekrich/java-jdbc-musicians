@@ -70,6 +70,6 @@ public class Albums {
 
     @Override
     public String toString() {
-        return "\n"+title+ ", release year: " +releaseYear+ ", record label: " +recordLabel;
+        return title+ " release year: " +releaseYear+ ", record label: " +recordLabel;
     }
 }

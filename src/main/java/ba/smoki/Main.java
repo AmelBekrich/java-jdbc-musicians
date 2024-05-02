@@ -231,18 +231,37 @@ public class Main {
                 elvisAlbums.add(album);
             }
 
-            Artist jLennonArtist = new Artist("John Lennon", "solo", 1940, 1980);
-            Discography johnLennonDiscography = new Discography(jLennonArtist, johnLennonAlbums);
-            System.out.println("\nOutput from Discography: " +johnLennonDiscography);
-            Artist madonnaArtist = new Artist("Madonna", "solo", 1982);
-            Discography madonnaDiscography = new Discography(madonnaArtist, madonnaAlbums);
-            System.out.println("\nOutput from Discography: " +madonnaDiscography);
-            Artist mJaggerArtist = new Artist("Mick Jagger", "band", 1962);
-            Discography mJaggerDiscography = new Discography(mJaggerArtist, mickAlbums);
-            System.out.println("\nOutput from Discography: " +mJaggerDiscography);
-            Artist ePresleyArtist = new Artist("Elvis Presley", "solo", 1954, 1977);
-            Discography ePresleyDiscography = new Discography(ePresleyArtist, elvisAlbums);
-            System.out.println("\nOutput from Discography: " +ePresleyDiscography);
+            Discography johnLennonDiscography = new Discography(johnLennon, johnLennonAlbums);
+            Discography madonnaDiscography = new Discography(maddona, madonnaAlbums);
+            Discography mJaggerDiscography = new Discography(mickJagger, mickAlbums);
+            Discography ePresleyDiscography = new Discography(elvisPresley, elvisAlbums);
+            johnLennonDiscography.display();
+            madonnaDiscography.display();
+            mJaggerDiscography.display();
+            ePresleyDiscography.display();
+
+            System.out.println("\nSearch by a record label:");
+            PreparedStatement queryStatement = connection.prepareStatement(
+                    "SELECT a.title, a.release_year, a.record_label, m.musician_name, m.performing_type " +
+                        "FROM albums a " +
+                        "JOIN musician m ON a.musician_id = m.id " +
+                        "WHERE a.record_label = ? ");
+
+            queryStatement.setString(1, "RCA Victors");
+            ResultSet queryResultSet = queryStatement.executeQuery();
+            while (queryResultSet.next()) {
+                String musicianName = queryResultSet.getString("musician_name");
+                String performingType = queryResultSet.getString("performing_type");
+                String albumTitle = queryResultSet.getString("title");
+                int releaseYear = queryResultSet.getInt("release_year");
+                String recordLabel = queryResultSet.getString("record_label");
+
+                System.out.println("Musician: " +musicianName+
+                        "; Performing: " +performingType+
+                        "; Album: " +albumTitle+
+                        "; Released: " +releaseYear+
+                        "; Record Label: " +recordLabel);
+            }
 
         } catch (SQLException e) {
             System.out.println(e.getMessage());

@@ -3,20 +3,20 @@ package ba.smoki;
 import java.util.List;
 
 public class Discography {
-    private Artist artist;
+    private Musician musician;
     private List<Albums> albumsList;
 
-    public Discography(Artist artist, List<Albums> albumsList) {
-        this.artist = artist;
+    public Discography(Musician musician, List<Albums> albumsList) {
+        this.musician = musician;
         this.albumsList = albumsList;
     }
 
-    public Artist getArtist() {
-        return artist;
+    public Musician getMusician() {
+        return musician;
     }
 
-    public void setArtist(Artist artist) {
-        this.artist = artist;
+    public void setArtist(Musician musician) {
+        this.musician = musician;
     }
 
     public List<Albums> getAlbumsList() {
@@ -28,12 +28,11 @@ public class Discography {
     }
 
     public void display() {
-        System.out.println(artist.getMusicianName()+ ", " + artist.getPerformingType()+ ", " +"Albums: " +getAlbumsList().toString());
-
+        System.out.println("\n" +musician.getMusicianName()+ ", " + musician.getPerformingType()+ ", " +"Albums: " +getAlbumsList().toString());
     }
 
     @Override
     public String toString() {
-        return artist+ ", " +albumsList;
+        return musician+ ", " +albumsList;
     }
 }
