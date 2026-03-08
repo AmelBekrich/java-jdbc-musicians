@@ -21,6 +21,7 @@ public class Main {
             String SQLInsert = "INSERT INTO musician (musician_name, performing_type, founding_year, ending_year) VALUES (?, ?, ?, ?)";
             PreparedStatement preparedStatement = connection.prepareStatement(SQLInsert);
 
+            // Inserting musicians
 //            insertMusician(connection, maddona);
 //            insertMusician(connection, mickJagger);
 //            insertMusician(connection, johnLennon);
@@ -33,7 +34,7 @@ public class Main {
 //            statement.execute("UPDATE musician set ending_year=1977 where id=4");
 //            statement.execute("DELETE FROM musician where id=5");
 
-            /**  Izvodjaci iz ResultSet   **/
+            /**  Musicians from ResultSet   **/
             List<Musician> musicianList = new ArrayList<>();
             ResultSet resultSet = statement.executeQuery("SELECT * FROM musician");
             while (resultSet.next()) {
@@ -49,7 +50,9 @@ public class Main {
                 System.out.println(musicians);
             }
 
+            // Change the year filter
             int givenYear = 1960;
+
             System.out.println("\nMusicians formed after the year " +givenYear+ " are: ");
             ResultSet givenYearResultSet = statement.executeQuery("SELECT * FROM musician WHERE founding_year >= 1960");
             while (givenYearResultSet.next()) {
@@ -63,7 +66,7 @@ public class Main {
             }
 
 
-            /**  Izvodjaci preuzeti iz Artist klase   **/
+            /**  Musicians loaded from Artist class   **/
             List<Musician> artistList = new ArrayList<>();
             ResultSet artistResultSet = statement.executeQuery("SELECT * FROM musician");
             while (artistResultSet.next()) {
@@ -97,7 +100,7 @@ public class Main {
                 }
             }
 
-            /**  Dodavanje albuma za izvodjace     **/
+            /**  Adding albums for musicians     **/
             int idJohnLennon;
             PreparedStatement albumsPreparedStatement = connection.prepareStatement("SELECT id FROM musician WHERE musician_name = ?");
             albumsPreparedStatement.setString(1, "John Lennon");
